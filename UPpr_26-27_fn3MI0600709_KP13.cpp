@@ -43,7 +43,7 @@ void outputMatrix(int matrix[][MAX_SIZE_MATRIX], int rows, int cols) {
 void outputDeterminant(int determinant[][MAX_SIZE_DETERMINANT], int rows, int cols) {
     for (int i = 0; i < rows; i++) {
         //identation and "det" symbol
-        //magic strings? AD
+        //magic strings? AA
         if (i == 1) {
             std::cout << "det   ";
         }
@@ -59,6 +59,37 @@ void outputDeterminant(int determinant[][MAX_SIZE_DETERMINANT], int rows, int co
         std::cout << "|\n";
     }
     return;
+}
+
+//menu
+int menu() {
+    unsigned int operation;
+
+    std::cout << "Matrix Calculator" << std::endl;;
+    std::cout << "---------------------------------------------------------------------\n\n";
+    std::cout << "List of supported operations:\n" << std::endl;
+    std::cout << "  1) Addition (A+B)" << std::endl;
+    std::cout << "  2) Substraction (A-B)" << std::endl;
+    std::cout << "  3) Scalar multiplication (A.k)" << std::endl;
+    std::cout << "  4) Scalar division (A/k)" << std::endl;
+    std::cout << "  5) Matrix multiplication (A.B)" << std::endl;
+    std::cout << "  6) Inversion (A^(-1)) - for 2x2 matrices" << std::endl;
+    std::cout << "  7) Transposition (At)" << std::endl;
+    std::cout << "  8) Matrix trace (tr(A))" << std::endl;
+    std::cout << "  9) Check for symmetry (A = A^(-1))" << std::endl;
+    std::cout << "  10) Singular matrix check (A = E)" << std::endl;
+    std::cout << "  11) Matrix power (A^n, n - natiral number)" << std::endl;
+    std::cout << "  12) Determinant (detA) - max matrix size: 4x4" << std::endl;
+    std::cout << "\n---------------------------------------------------------------------\n\n";
+    std::cout << "To choose an operation, enter its corresponding number: ";
+
+    std::cin >> operation;
+    while ((operation == 0) || (operation > 12)) {
+        std::cout << "There is no such operation! Please enter another number: ";
+        std::cin >> operation;
+    }
+
+    return operation;
 }
 
 //end of operation function
